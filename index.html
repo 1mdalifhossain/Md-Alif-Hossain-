@@ -2,8 +2,6 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-  <meta name="google-site-verification" content="VoPHxHVSfejp3vIkgShbwTUr1gq034yh7atrJR9zgj8" />
-  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Md. Alif Hossain — Founder & CEO, BD Sports Global</title>
 <meta name="description" content="Md. Alif Hossain — Founder & CEO of BD Sports Global, student and sports media entrepreneur from Bangladesh.">
@@ -47,6 +45,14 @@
 
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  body.tab-mode{overflow:hidden; height:100vh; height:100dvh;}
+  section.tab-page{display:none;}
+  body.tab-mode section.tab-page.active-page{
+    display:block;
+    height:100vh; height:100dvh;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  #scrollGroup.hidden-page{display:none !important;}
   body{
     background:var(--bg);
     color:var(--text);
@@ -279,13 +285,17 @@
   .duty .dot{width:7px; height:7px; margin-top:7px; border-radius:50%; background:var(--blue-2); flex-shrink:0;}
 
   /* ================= SKILLS ================= */
-  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
-  @media(max-width:700px){ .skills-grid{grid-template-columns:1fr;} }
-  .skill-card{padding:22px 24px;}
-  .skill-top{display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.92rem; font-weight:600;}
-  .skill-top span{font-family:'JetBrains Mono'; color:var(--blue-2); font-weight:400;}
-  .bar{height:6px; border-radius:100px; background:var(--surface-strong); overflow:hidden;}
-  .bar-fill{height:100%; border-radius:100px; background:linear-gradient(90deg,var(--blue),var(--blue-2)); width:0%; transition:width 1.4s cubic-bezier(.2,.7,.2,1);}
+  .skills-badges{display:flex; flex-wrap:wrap; gap:16px;}
+  .skill-badge{
+    display:flex; align-items:center; gap:12px;
+    padding:16px 22px; border-radius:100px;
+  }
+  .skill-badge-icon{
+    width:34px; height:34px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(94,161,255,0.12); color:var(--blue-2);
+  }
+  .skill-badge span{font-weight:600; font-size:0.95rem;}
 
   /* ================= ACHIEVEMENTS ================= */
   .ach-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
@@ -368,15 +378,17 @@
 
 <!-- NAV -->
 <nav class="nav">
-  <div class="brand"><span class="brand-dot"></span> Alif Hossain</div>
+  <a href="#home" class="brand" style="cursor:pointer;"><span class="brand-dot"></span> Alif Hossain</a>
   <ul class="nav-links">
     <li><a href="#home" class="nav-link active">Home</a></li>
     <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#bdsg" class="nav-link">BD Sports Global</a></li>
     <li><a href="#education" class="nav-link">Education</a></li>
     <li><a href="#experience" class="nav-link">Experience</a></li>
     <li><a href="#skills" class="nav-link">Skills</a></li>
     <li><a href="#achievements" class="nav-link">Achievements</a></li>
     <li><a href="#gallery" class="nav-link">Gallery</a></li>
+    <li><a href="#social" class="nav-link">Social</a></li>
     <li><a href="#contact" class="nav-link">Contact</a></li>
   </ul>
   <div class="nav-actions">
@@ -388,15 +400,18 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#home">Home</a>
   <a href="#about">About</a>
+  <a href="#bdsg">BD Sports Global</a>
   <a href="#education">Education</a>
   <a href="#experience">Experience</a>
   <a href="#skills">Skills</a>
   <a href="#achievements">Achievements</a>
   <a href="#gallery">Gallery</a>
+  <a href="#social">Social</a>
   <a href="#contact">Contact</a>
 </div>
 
 <!-- HERO -->
+<div id="scrollGroup">
 <section id="home" class="hero">
   <div class="hero-grid">
     <div>
@@ -471,8 +486,11 @@
   </div>
 </section>
 
+</div>
+<!-- end scrollGroup -->
+
 <!-- EDUCATION -->
-<section id="education">
+<section id="education" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Education</div>
     <h2>Academic scorecard.</h2>
@@ -503,7 +521,7 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
+<section id="experience" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Experience</div>
     <h2>Running the show at BD Sports Global.</h2>
@@ -526,25 +544,33 @@
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Skills</div>
     <h2>What I bring to the pitch.</h2>
   </div>
-  <div class="skills-grid">
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Leadership</span><span>92%</span></div><div class="bar"><div class="bar-fill" data-width="92"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Communication</span><span>90%</span></div><div class="bar"><div class="bar-fill" data-width="90"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Sports Journalism</span><span>88%</span></div><div class="bar"><div class="bar-fill" data-width="88"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Digital Media Management</span><span>91%</span></div><div class="bar"><div class="bar-fill" data-width="91"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Social Media Management</span><span>93%</span></div><div class="bar"><div class="bar-fill" data-width="93"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Entrepreneurship</span><span>87%</span></div><div class="bar"><div class="bar-fill" data-width="87"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Content Strategy</span><span>89%</span></div><div class="bar"><div class="bar-fill" data-width="89"></div></div></div>
-    <div class="skill-card glass reveal"><div class="skill-top"><span>Graphic Design (Basic)</span><span>70%</span></div><div class="bar"><div class="bar-fill" data-width="70"></div></div></div>
+  <div class="skills-badges">
+    <div class="skill-badge glass reveal">
+      <div class="skill-badge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <span>Leadership</span>
+    </div>
+    <div class="skill-badge glass reveal">
+      <div class="skill-badge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <span>Communication</span>
+    </div>
+    <div class="skill-badge glass reveal">
+      <div class="skill-badge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span>Digital &amp; Social Media Strategy</span>
+    </div>
+    <div class="skill-badge glass reveal">
+      <div class="skill-badge-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <span>Entrepreneurship</span>
+    </div>
   </div>
 </section>
 
 <!-- ACHIEVEMENTS -->
-<section id="achievements">
+<section id="achievements" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Achievements</div>
     <h2>Milestones on the scoreboard.</h2>
@@ -564,7 +590,7 @@
 </section>
 
 <!-- GALLERY -->
-<section id="gallery">
+<section id="gallery" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Gallery</div>
     <h2>Moments, on and off the field.</h2>
@@ -581,7 +607,7 @@
 </section>
 
 <!-- SOCIAL -->
-<section id="social">
+<section id="social" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Connect</div>
     <h2>Find me across the web.</h2>
@@ -631,7 +657,7 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" class="tab-page">
   <div class="section-head reveal">
     <div class="eyebrow">Contact</div>
     <h2>Let's talk sports, media, or partnerships.</h2>
@@ -662,11 +688,10 @@
       <p class="form-note" id="formNote">This form opens your email app with the message pre-filled — connect a backend later to send directly.</p>
     </form>
   </div>
+  <footer style="margin-top:44px; padding:24px 0 0; text-align:center; border-top:1px solid var(--border); color:var(--text-dim); font-size:0.85rem;">
+    <p>© <span id="year"></span> <span class="fname" style="font-family:'Space Grotesk'; color:var(--text); font-weight:600;">Md. Alif Hossain</span> · Founder &amp; CEO, BD Sports Global</p>
+  </footer>
 </section>
-
-<footer>
-  <p>© <span id="year"></span> <span class="fname">Md. Alif Hossain</span> · Founder &amp; CEO, BD Sports Global</p>
-</footer>
 
 <script>
   // Year
@@ -689,19 +714,79 @@
   });
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
 
-  // Active nav link on scroll
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 140;
-      if (window.scrollY >= top) current = sec.getAttribute('id');
+  // Navigation: Home/About/BD Sports Global scroll normally together;
+  // Education/Experience/Skills/Achievements/Gallery/Social/Contact are single-section tabs.
+  const scrollGroupIds = ['home', 'about', 'bdsg'];
+  const scrollGroup = document.getElementById('scrollGroup');
+  const tabPages = document.querySelectorAll('section.tab-page');
+
+  function revealSection(sec) {
+    sec.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    sec.querySelectorAll('[data-count]:not([data-animated])').forEach(el => {
+      el.setAttribute('data-animated', '1');
+      animateCounter(el);
     });
-    navLinks.forEach(link => {
+  }
+
+  function showSection(id) {
+    if (scrollGroupIds.includes(id)) {
+      // Scroll mode: show the scrollable Home/About/BD Sports Global group
+      document.body.classList.remove('tab-mode');
+      scrollGroup.classList.remove('hidden-page');
+      tabPages.forEach(sec => sec.classList.remove('active-page'));
+      const target = document.getElementById(id);
+      revealSection(scrollGroup);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: target.offsetTop - 90, behavior: 'auto' });
+      });
+    } else {
+      // Tab mode: show only the selected single-view section
+      const targetSec = document.getElementById(id);
+      if (!targetSec) return;
+      document.body.classList.add('tab-mode');
+      scrollGroup.classList.add('hidden-page');
+      tabPages.forEach(sec => {
+        if (sec.id === id) {
+          sec.classList.add('active-page');
+          sec.scrollTop = 0;
+          revealSection(sec);
+        } else {
+          sec.classList.remove('active-page');
+        }
+      });
+    }
+    document.querySelectorAll('.nav-links a, #mobileMenu a').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+    });
+  }
+
+  // Intercept all in-page hash links (nav, brand logo, buttons like "Contact Me")
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href.length > 1 && document.getElementById(href.slice(1))) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSection(href.slice(1));
+        mobileMenu.classList.remove('open');
+      });
+    }
+  });
+
+  // Scrollspy for the Home/About/BD Sports Global group only
+  window.addEventListener('scroll', () => {
+    if (document.body.classList.contains('tab-mode')) return;
+    let current = 'home';
+    scrollGroupIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 150) current = id;
+    });
+    document.querySelectorAll('.nav-links a, #mobileMenu a').forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
   });
+
+  // Start on Home (scroll mode)
+  showSection('home');
 
   // Typing animation
   const phrases = [
@@ -727,20 +812,19 @@
   }
   type();
 
-  // Scroll reveal + counters + skill bars
+  // Scroll reveal + counters (within a section, IO still handles reveal of elements below the fold)
   const revealEls = document.querySelectorAll('.reveal');
   const counters = document.querySelectorAll('[data-count]');
-  const bars = document.querySelectorAll('.bar-fill');
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('in');
 
-        if (entry.target.hasAttribute('data-count')) {
+        if (entry.target.hasAttribute('data-count') && !entry.target.hasAttribute('data-animated')) {
+          entry.target.setAttribute('data-animated', '1');
           animateCounter(entry.target);
         }
-        entry.target.querySelectorAll && entry.target.querySelectorAll('.bar-fill').forEach(fillBar);
 
         io.unobserve(entry.target);
       }
@@ -760,15 +844,6 @@
       el.textContent = cur;
     }, 35);
   }
-  function fillBar(bar) {
-    const w = bar.getAttribute('data-width');
-    requestAnimationFrame(() => { bar.style.width = w + '%'; });
-  }
-
-  // Also trigger bar fill when the skill card itself reveals
-  document.querySelectorAll('.skill-card').forEach(card => {
-    io.observe(card);
-  });
 
   // Contact form -> mailto fallback
   document.getElementById('contactForm').addEventListener('submit', function (e) {
